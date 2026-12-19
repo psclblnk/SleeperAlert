@@ -55,7 +55,8 @@ SleeperAlert/
 ├── docs/
 │   ├── EINRICHTUNG.md                Schritt-für-Schritt-Einrichtung (Fire TV, PiPup, Home Assistant)
 │   └── images/
-└── CHANGELOG.md
+├── CHANGELOG.md
+└── LICENSE
 ```
 
 ## Schnellstart
@@ -145,4 +146,6 @@ Sound- und Songdateien gehören nicht ins Repository (siehe `.gitignore`). Bitte
 - **Sleeper Live-Stats** (`api.sleeper.com/stats`): inoffiziell. Fällt sie aus, meldet das Add-on Punkte-Sprünge aus dem Matchup.
 - **ESPN** (`site.api.espn.com`): Scoreboard und Play-by-Play für Score-Leiste und Feldposition – inoffiziell, kann sich ohne Ankündigung ändern.
 
-Privates Projekt, nicht mit Sleeper, ESPN, der NFL oder Amazon verbunden.
+## Lizenz
+
+[MIT](LICENSE). Privates Projekt, nicht mit Sleeper, ESPN, der NFL oder Amazon verbunden.
