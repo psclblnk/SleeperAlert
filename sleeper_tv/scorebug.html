@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;background:#0b0f17;overflow:hidden;font-family:"Roboto","Helvetica Neue",Arial,sans-serif;color:#fff}
+#stage{position:absolute;left:0;top:0;width:720px;height:108px;transform-origin:0 0}
+.bar{position:absolute;left:0;top:0;width:720px;height:80px;display:flex;overflow:hidden;background:#0b0f17}
+.tm{position:relative;width:250px;height:80px;display:flex;align-items:center;padding:0 14px 0 10px;gap:10px;background:var(--c);overflow:hidden}
+.tm::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.35));pointer-events:none}
+.logo{width:54px;height:54px;flex:0 0 54px;border-radius:50%;background:#fff center/76% no-repeat;position:relative;z-index:1}
+.nm{position:relative;z-index:1;flex:1;min-width:0}
+.ab{font-size:28px;font-weight:900;letter-spacing:.5px;line-height:1;white-space:nowrap}
+.ab small{font-size:15px;font-weight:700;opacity:.85;margin-right:4px;vertical-align:3px}
+.to{display:flex;gap:4px;margin-top:7px}.to i{width:16px;height:4px;border-radius:2px;background:rgba(255,255,255,.95)}.to i.u{background:rgba(255,255,255,.25)}
+.sc{position:relative;z-index:1;font-size:46px;font-weight:900;line-height:1;min-width:58px;text-align:right;font-variant-numeric:tabular-nums}
+.pos{position:absolute;z-index:2;right:84px;top:9px;width:18px;height:12px;border-radius:50%;background:#92400e;border:1.5px solid #fde68a;opacity:0;transition:opacity .3s}
+.tm.has .pos{opacity:1}
+.st{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;background:#111827;padding:0 10px;text-align:center}
+.clk{font-size:26px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.dd{font-size:17px;font-weight:700;margin-top:5px;color:#facc15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:200px}
+.dd.rz{color:#fff;background:#dc2626;padding:1px 8px;border-radius:4px}
+.tick{position:absolute;left:0;top:80px;width:720px;height:28px;background:#1f2937;overflow:hidden;font-size:15px;line-height:28px;color:#d1d5db;white-space:nowrap}
+.tick span{display:inline-block;padding-left:12px}
+.tick.run span{animation:tick var(--d) linear infinite}
+.flash{position:absolute;z-index:5;top:0;height:80px;width:250px;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:900;letter-spacing:1px;
+  background:var(--fc);color:var(--ft);opacity:0;pointer-events:none}
+.flash.go{animation:flash 3.2s ease both}
+@keyframes flash{0%{opacity:0;transform:scaleX(.2)}10%{opacity:1;transform:none}80%{opacity:1}100%{opacity:0}}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(var(--w))}}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.35)}100%{transform:scale(1)}}
+.sc.pop{animation:pop .6s ease}
+</style></head>
+<body><div id="stage">
+<div class="bar">
+ <div class="tm" id="A"><div class="logo"></div><div class="nm"><div class="ab"></div><div class="to"></div></div><div class="sc">0</div><div class="pos"></div></div>
+ <div class="tm" id="H"><div class="logo"></div><div class="nm"><div class="ab"></div><div class="to"></div></div><div class="sc">0</div><div class="pos"></div></div>
+ <div class="st"><div class="clk" id="clk">–</div><div class="dd" id="dd"></div></div>
+</div>
+<div class="flash" id="FA"></div><div class="flash" id="FH" style="left:250px"></div>
+<div class="tick" id="tick"><span id="tk"></span></div>
+</div>
+<script>
+(function(){var st=document.getElementById("stage");function fit(){var de=document.documentElement,vv=window.visualViewport;
+  var w=de.clientWidth||(vv&&vv.width)||innerWidth,h=de.clientHeight||(vv&&vv.height)||innerHeight;st.style.transform="scale("+(w/720)+","+(h/108)+")";}fit();addEventListener("resize",fit);setTimeout(fit,100);setTimeout(fit,500);})();
+var DEMO={state:"in",period:3,clock:"8:42",short:"8:42 - 3rd",date:"2026-12-05T21:00Z",down:"2nd & 7 at UGA 35",redZone:false,lastPlay:"Arch Manning pass complete to Ryan Wingo for 18 yds to the UGA 35",
+  away:{abbr:"TEX",rank:3,score:21,color:"bf5700",alt:"ffffff",logo:"",timeouts:2,pos:true},
+  home:{abbr:"UGA",rank:5,score:17,color:"ba0c2f",alt:"000000",logo:"",timeouts:3,pos:false}};
+var last=null,lastKey="";
+function ord(n){return n==1?"1st":n==2?"2nd":n==3?"3rd":n==4?"4th":n==5?"OT":(n-4)+"OT"}
+function hex(c,d){c=(c||"").replace("#","");return /^[0-9a-f]{6}$/i.test(c)?"#"+c:d}
+function lum(h){var n=parseInt(h.slice(1),16);return (0.299*(n>>16)+0.587*(n>>8&255)+0.114*(n&255))}
+function setTeam(el,t,prev){
+  var c=hex(t.color,"#334155");if(lum(c)>200)c=hex(t.alt,"#334155");el.style.setProperty("--c",c);
+  var lg=el.querySelector(".logo");if(t.logo&&lg.dataset.u!=t.logo){lg.style.backgroundImage="url('"+t.logo+"')";lg.dataset.u=t.logo;}
+  if(!t.logo)lg.style.display="none";
+  var ab=el.querySelector(".ab");ab.innerHTML=(t.rank&&t.rank<=25?"<small>"+t.rank+"</small>":"")+esc(t.abbr||"");
+  var to=el.querySelector(".to"),n=t.timeouts==null?-1:t.timeouts,h="";if(n>=0)for(var i=0;i<3;i++)h+='<i class="'+(i<n?"":"u")+'"></i>';to.innerHTML=h;
+  var sc=el.querySelector(".sc"),s=String(t.score==null?"":t.score);if(sc.textContent!=s){sc.textContent=s;if(prev){sc.classList.remove("pop");void sc.offsetWidth;sc.classList.add("pop");}}
+  el.classList.toggle("has",!!t.pos);
+}
+var SCTX=null;
+function playSong(url){try{var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;SCTX=SCTX||new AC();if(SCTX.state=="suspended")SCTX.resume();
+  fetch(url).then(function(r){if(!r.ok)throw 0;return r.arrayBuffer()}).then(function(b){return SCTX.decodeAudioData(b)})
+  .then(function(buf){var src=SCTX.createBufferSource();src.buffer=buf;src.connect(SCTX.destination);src.start(SCTX.currentTime+.2);}).catch(function(){});}catch(e){}}
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function flash(id,t,diff){var f=document.getElementById(id),txt=diff>=6?"TOUCHDOWN":diff==3?"FIELD GOAL":diff==2?"2 PUNKTE":diff==1?"EXTRA POINT":"+"+diff;
+  if(diff<=0)return;var c=hex(t.color,"#334155");if(lum(c)>200)c=hex(t.alt,"#334155");f.style.setProperty("--fc",c);f.style.setProperty("--ft","#fff");
+  f.textContent=txt;f.classList.remove("go");void f.offsetWidth;f.classList.add("go");}
+function render(d){
+  if(!d||!d.away)return;
+  setTeam(document.getElementById("A"),d.away,last);setTeam(document.getElementById("H"),d.home,last);
+  if(last&&last.away&&last.home){var da=(+d.away.score||0)-(+last.away.score||0),dh=(+d.home.score||0)-(+last.home.score||0);
+    flash("FA",d.away,da);flash("FH",d.home,dh);
+    /* Touchdown des eingestellten Teams: dessen Song abspielen (Datei im Ordner songs) */
+    if(d.song&&d.fav&&(d.fav=="home"?dh:da)>=6)playSong(d.song);}
+  var clk=document.getElementById("clk"),dd=document.getElementById("dd");
+  if(d.state=="pre"){var t=new Date(d.date);clk.textContent="Kickoff "+(isNaN(t)?"":t.toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit"}));dd.textContent="";}
+  else if(d.state=="post"){clk.textContent=(d.period>4?"FINAL/OT":"FINAL");dd.textContent="";}
+  else{var half=/half/i.test(d.short||"");clk.textContent=half?"HALFTIME":(/end/i.test(d.short||"")?"Ende "+ord(d.period):ord(d.period)+"  "+(d.clock||""));
+    dd.textContent=d.down||"";dd.className="dd"+(d.redZone?" rz":"");}
+  var tk=document.getElementById("tk"),tick=document.getElementById("tick"),lp=d.lastPlay||"";
+  if(lp!=tk.textContent){tk.textContent=lp;tick.className="tick";var w=tk.scrollWidth;if(w>700){tk.textContent=lp+"     •     "+lp+"     •     ";tick.style.setProperty("--w",-(tk.scrollWidth/2)+"px");
+    tick.style.setProperty("--d",Math.max(8,lp.length/6)+"s");tick.className="tick run";}}
+  tick.style.display=lp?"":"none";
+  last=d;
+}
+function poll(){var x=new XMLHttpRequest();x.open("GET","scorebug.json?t="+Date.now());x.timeout=4000;
+  x.onload=function(){try{var d=JSON.parse(x.responseText);var k=JSON.stringify(d);if(k!=lastKey){lastKey=k;render(d);}}catch(e){}};x.send();}
+if(window.SB_EXTERNAL){/* Vorschauseite ruft render() selbst auf */}
+else if(location.protocol=="file:"||/[?&]demo=1/.test(location.search)){render(DEMO);}
+else{poll();setInterval(poll,3000);}
+</script></body></html>

@@ -1,0 +1,31 @@
+{
+  "sleeper_username": "DEIN_SLEEPER_NAME",
+  "league_ids": [],
+  "firetv_ip": "192.168.178.50",
+
+  "poll_seconds": 20,
+  "delay_seconds": 0,
+  "popup_seconds": 9,
+  "popup_position": "oben-rechts",
+
+  "animated_cards": true,
+  "sound": true,
+  "test_popup_on_start": true,
+  "card_port": 8099,
+  "field_position": true,
+
+  "only_starters": true,
+  "notify_opponent_tds": true,
+  "notify_turnovers": true,
+  "notify_field_goals": true,
+  "notify_lead_changes": true,
+  "notify_sacks": false,
+
+  "big_play_yards": { "rush_yd": 20, "rec_yd": 25, "pass_yd": 35 },
+  "milestones": { "rush_yd": 100, "rec_yd": 100, "pass_yd": 300 },
+
+  "scorebug_team": "",
+  "scorebug_league": "college-football",
+  "scorebug_position": "unten-links",
+  "scorebug_delay_seconds": 0
+}

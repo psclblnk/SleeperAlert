@@ -1,0 +1,37 @@
+# Persönliche Konfiguration (Sleeper-Name, IP-Adressen) – nur die Beispieldatei gehört ins Repo
+config.json
+!standalone/config.example.json
+
+# Vom Add-on erzeugte Daten
+players_cache.json
+media/
+
+# Eigene Sounds und Team-Songs (urheberrechtlich geschützt bzw. privat)
+sounds/
+songs/
+*.mp3
+*.m4a
+*.aac
+*.ogg
+*.wav
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Pakete und Exporte
+*.zip
+*.tar.gz
+
+# Editor und System
+.DS_Store
+.vscode/
+.idea/
+*.swp
+Thumbs.db
+
+# Geheimnisse
+.env
+*.secret

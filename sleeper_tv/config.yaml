@@ -1,0 +1,75 @@
+name: Sleeper TV Alerts
+version: "1.4.1"
+slug: sleeper_tv
+description: Fantasy-Pop-ups von Sleeper (Touchdowns, Big Plays) auf dem Fire TV
+url: https://github.com/psclblnk/SleeperAlert
+arch:
+  - aarch64
+  - amd64
+  - armv7
+init: false
+startup: application
+boot: auto
+host_network: true
+map:
+  - type: share
+    read_only: false
+options:
+  sleeper_username: ""
+  firetv_ip: ""
+  league_ids: []
+  animated_cards: true
+  sound: true
+  test_popup_on_start: true
+  poll_seconds: 20
+  delay_seconds: 0
+  popup_seconds: 9
+  popup_position: oben-rechts
+  only_starters: true
+  notify_opponent_tds: true
+  notify_turnovers: true
+  notify_field_goals: true
+  notify_lead_changes: true
+  notify_sacks: false
+  big_play_rush_yd: 20
+  big_play_rec_yd: 25
+  big_play_pass_yd: 35
+  milestone_rush_yd: 100
+  milestone_rec_yd: 100
+  milestone_pass_yd: 300
+  card_port: 8099
+  field_position: true
+  scorebug_team: ""
+  scorebug_league: college-football
+  scorebug_position: unten-links
+  scorebug_delay_seconds: 0
+schema:
+  sleeper_username: str
+  firetv_ip: str
+  league_ids:
+    - str
+  animated_cards: bool
+  sound: bool
+  test_popup_on_start: bool
+  poll_seconds: int(10,300)
+  delay_seconds: int(0,180)
+  popup_seconds: int(4,30)
+  popup_position: list(oben-rechts|oben-links|unten-rechts|unten-links|mitte)
+  only_starters: bool
+  notify_opponent_tds: bool
+  notify_turnovers: bool
+  notify_field_goals: bool
+  notify_lead_changes: bool
+  notify_sacks: bool
+  big_play_rush_yd: int
+  big_play_rec_yd: int
+  big_play_pass_yd: int
+  milestone_rush_yd: int
+  milestone_rec_yd: int
+  milestone_pass_yd: int
+  card_port: port
+  scorebug_team: str
+  scorebug_league: list(college-football|nfl)
+  scorebug_position: list(oben-rechts|oben-links|unten-rechts|unten-links|mitte)
+  scorebug_delay_seconds: int(0,180)
+  field_position: bool

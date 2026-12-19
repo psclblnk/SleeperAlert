@@ -1,0 +1,5 @@
+# Home-Assistant-App-Repository
+# In Home Assistant: Einstellungen → Apps → App installieren → ⋮ → Repositories → diese URL hinzufügen
+name: SleeperAlert
+url: https://github.com/psclblnk/SleeperAlert
+maintainer: psclblnk
